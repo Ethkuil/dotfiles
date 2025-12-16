@@ -69,15 +69,15 @@ alias ls='ls --color=auto'
 # my own
 
 # `shopt -s autocd` goes too far for me.
-# `.. <num>` will move up <num> levels.
-_cd() {
-  if [ -z $1 ]; then
-    cd ..
+alias ..='cd ..'
+# `cd -<num>` will move up <num> levels.
+cd() {
+  if [[ $1 == -* && $1 =~ ^-[0-9]+$ ]]; then
+    builtin cd $(awk -v num=${1:1} 'BEGIN {while (num--) printf "../"}')
   else
-    cd $(awk -v num=$1 'BEGIN {while (num--) printf "../"}')
+    builtin cd "$@"
   fi
 }
-alias ..='_cd'
 alias grt='cd "$(git rev-parse --show-toplevel || echo $PWD)"'
 zz() {
   pattern="$1"
