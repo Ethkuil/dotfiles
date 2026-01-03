@@ -50,6 +50,9 @@ if [ -d "$HOME/bin" ]; then
   # not idempotent, but it doesn't matter.
   export PATH="$HOME/bin:$PATH"
 fi
+if [ -d "$HOME/.local/bin" ]; then
+  export PATH="$HOME/.local/bin:$PATH"
+fi
 
 search_paths=("/home" "/srv" "/var")
 
