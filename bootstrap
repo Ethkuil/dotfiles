@@ -4,6 +4,9 @@
 
 . ./platform.sh
 
+# initialize directories
+mkdir -p ~/bin ~/.local/bin
+
 # install basic tools
 case $(os) in
 Windows)
@@ -44,7 +47,7 @@ Ubuntu)
 
   # basic tools
   sudo apt install fd-find
-  mkdir -p ~/bin && ln -s $(which fdfind) ~/bin/fd
+  ln -s $(which fdfind) ~/bin/fd
   sudo apt install fzf
   sudo apt install ripgrep
   pip install icdiff
