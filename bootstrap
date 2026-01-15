@@ -20,7 +20,7 @@ Windows)
 
   # more Linux-style
   $wingetH MSYS2.MSYS2
-  pacman -S --noconfirm rsync tree zip
+  pacman -S --noconfirm rsync tree zip procps-ng
 
   # basic tools
   $wingetH sharkdp.fd
