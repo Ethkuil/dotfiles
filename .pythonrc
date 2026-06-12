@@ -1,3 +1,5 @@
+import lazy_loader as lazy # Some items are slow to import.
+
 # calc
 from decimal import Decimal
 from decimal import Decimal as D
@@ -10,22 +12,20 @@ from builtins import pow # I prefer built-in pow to math.pow in REPL.
 from itertools import *
 from functools import partial, reduce
 
-
 # calc
 try:
     import numpy as np
 except ModuleNotFoundError:
     pass
-try:
-    import sympy as sp
-except ModuleNotFoundError:
-    pass
-try:
-    from pint import UnitRegistry
-except ModuleNotFoundError:
-    pass
-else:
-    ureg = UnitRegistry()
+sp = lazy.load('sympy') # slow
+def try_ureg(): # a little slow
+    try:
+        from pint import UnitRegistry
+    except ModuleNotFoundError:
+        pass
+    else:
+        global ureg
+        ureg = UnitRegistry()
 
 # style
 try:
