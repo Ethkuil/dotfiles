@@ -63,7 +63,7 @@ prompt & README 二合一。
 
 目前在个人电脑上还没有确定要安装的。
 
-GPU服务器上要安装若干 skills 教 agent 使用 nsys、ncu、PerfSim，还要装个 [`kda`](https://github.com/mit-han-lab/kernel-design-agents) 教 agent 写kernel.
+GPU服务器上要装个 [`kda`](https://github.com/mit-han-lab/kernel-design-agents) 教 agent 写kernel.
 
 ### 业务相关型
 
